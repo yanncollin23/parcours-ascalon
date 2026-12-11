@@ -1,0 +1,392 @@
+{
+ "syncedAt": "2026-12-11T15:20:00Z",
+ "weeks": {
+  "S1": {
+   "order": 1,
+   "theme": "Les bases de Meta Ads",
+   "dates": "Du 23 au 27 novembre",
+   "links": [
+    {
+     "t": "Agenda Google de la semaine",
+     "u": "https://calendar.google.com/calendar/r/week/2026/11/23"
+    },
+    {
+     "t": "Fiche et point du 27/11",
+     "u": "https://docs.google.com/document/d/1b4o8g7w7c9sVIIz-QXDeaAPiRontVbOV25TquYfCrH8/edit"
+    },
+    {
+     "t": "Approfondissement : enchères, audiences, formats, exercices",
+     "u": "https://docs.google.com/document/d/1szb-8jttwvtnPJyGzKeNBNG2-l8B1LlGa4RL2JTI8Js/edit"
+    },
+    {
+     "t": "Visio avec Martin du 18/11 : ouverture aux outils",
+     "u": "https://docs.google.com/document/d/1UX4WGRYC1FrjVL9X3SoL3nFSbijZ7TRRely6OhgyYjo/edit"
+    },
+    {
+     "t": "Compte rendu du point hebdo (Gemini)",
+     "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"
+    }
+   ]
+  },
+  "S2": {
+   "order": 2,
+   "theme": "Andromeda et la créa",
+   "dates": "Du 30 novembre au 4 décembre",
+   "hours": 13,
+   "links": [
+    {
+     "t": "Agenda Google de la semaine",
+     "u": "https://calendar.google.com/calendar/r/week/2026/11/30"
+    },
+    {
+     "t": "Semaine 2 : Andromeda et la créa",
+     "u": "https://docs.google.com/document/d/1bfTy0knC8RgJ-Fw8L-FVudyTekWi1673E7vHrYgPX4Q/edit"
+    },
+    {
+     "t": "Fiche Andromeda et la créa",
+     "u": "https://docs.google.com/document/d/1RlaXMkYFQ1K3ysBjh3Era3KuHLUj7dtoKC65n2E5t30/edit"
+    },
+    {
+     "t": "Approfondissement : accroches, formats, analyse de pubs",
+     "u": "https://docs.google.com/document/d/17-mVUaUZ_z7i8GBaBtoCHlfUhj0A2t1pE49LdNsFWwc/edit"
+    },
+    {
+     "t": "Compléments : chiffres Meta, fatigue, niveaux de conscience",
+     "u": "https://docs.google.com/document/d/1JxvfFd1LwpCxZmRxf8ZIwB-2r1pZFtgAwQ6R0xb_hOY/edit"
+    },
+    {
+     "t": "Compte rendu du point hebdo (Gemini)",
+     "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"
+    }
+   ]
+  },
+  "S3": {
+   "order": 3,
+   "theme": "Entonnoir et copywriting",
+   "dates": "Du 7 au 11 décembre",
+   "hours": 9.5,
+   "links": [
+    {
+     "t": "Agenda Google de la semaine",
+     "u": "https://calendar.google.com/calendar/r/week/2026/12/7"
+    },
+    {
+     "t": "Semaine 3 : entonnoir et copywriting",
+     "u": "https://docs.google.com/document/d/1uN_iF1xdQtY3Rm0Ag3R5RPyOVB_jNYV_IyvhQTvtJVE/edit"
+    },
+    {
+     "t": "Notes de la visio avec Camille et Valentin (09/12)",
+     "u": "https://docs.google.com/document/d/1iCSMotT2K7051S0hJGwZPTwz3zVgoqcN3KjdYLjYLVA/edit"
+    }
+   ]
+  }
+ },
+ "skills": {
+  "cre-ana": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "cre-ang": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "cre-copy": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "cre-dist": {
+   "level": 3,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 3
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "cre-hook": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "cre-lib": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "cre-pers": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "mb-am": {
+   "level": 3,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 3
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "mb-andro": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "mb-ev": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "mb-funnel": {
+   "level": 3,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 3
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "mb-kpi": {
+   "level": 3,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 3
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "mb-struct": {
+   "level": 3,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    },
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 3
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "out-bp": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "out-notion": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "out-pal": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "out-shop": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "out-zap": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-ae": {
+   "level": 1,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 1
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-ai": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-canva": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-figma": {
+   "level": 2,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 2
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-gws": {
+   "level": 3,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 3
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-ia": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-id": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-ppt": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-pr": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-ps": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-word": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  },
+  "tech-xls": {
+   "level": 4,
+   "hist": [
+    {
+     "d": "2026-12-11T14:58:00.000Z",
+     "l": 4
+    }
+   ],
+   "updatedAt": "2026-12-11T14:58:00.000Z"
+  }
+ },
+ "works": {},
+ "deleted": []
+}

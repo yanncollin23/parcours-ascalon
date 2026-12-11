@@ -206,7 +206,6 @@ const CATS=[
  {id:"out",name:"Outils Ascalon",skills:[["out-notion","Notion de l'agence"],["out-pal","Palantir (temps, rentabilité)"],["out-shop","Shopify"],["out-zap","Zapier et Klaviyo"],["out-bp","Meta Blueprint"]]},
  {id:"tech",name:"Compétences techniques annexes",skills:[["tech-ps","Adobe Photoshop"],["tech-ai","Adobe Illustrator"],["tech-id","Adobe InDesign"],["tech-pr","Adobe Premiere Pro"],["tech-ae","Adobe After Effects (motion design)"],["tech-canva","Canva"],["tech-figma","Figma"],["tech-word","Microsoft Word"],["tech-xls","Microsoft Excel"],["tech-ppt","Microsoft PowerPoint"],["tech-gws","Google Workspace (Docs, Sheets, Slides)"],["tech-ia","IA générative (Claude, Gemini, génération d'images et de vidéos)"]]}
 ];
-const WEEKS={"S1": {"order": 1, "theme": "Les bases de Meta Ads", "dates": "Du 23 au 27 novembre", "links": [{"t": "Agenda Google de la semaine", "u": "https://calendar.google.com/calendar/r/week/2026/11/23"}, {"t": "Fiche et point du 27/11", "u": "https://docs.google.com/document/d/1b4o8g7w7c9sVIIz-QXDeaAPiRontVbOV25TquYfCrH8/edit"}, {"t": "Approfondissement : enchères, audiences, formats, exercices", "u": "https://docs.google.com/document/d/1szb-8jttwvtnPJyGzKeNBNG2-l8B1LlGa4RL2JTI8Js/edit"}, {"t": "Visio avec Martin du 18/11 : ouverture aux outils", "u": "https://docs.google.com/document/d/1UX4WGRYC1FrjVL9X3SoL3nFSbijZ7TRRely6OhgyYjo/edit"}, {"t": "Compte rendu du point hebdo (Gemini)", "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"}]}, "S2": {"order": 2, "theme": "Andromeda et la créa", "dates": "Du 30 novembre au 4 décembre", "hours": 13, "links": [{"t": "Agenda Google de la semaine", "u": "https://calendar.google.com/calendar/r/week/2026/11/30"}, {"t": "Semaine 2 : Andromeda et la créa", "u": "https://docs.google.com/document/d/1bfTy0knC8RgJ-Fw8L-FVudyTekWi1673E7vHrYgPX4Q/edit"}, {"t": "Fiche Andromeda et la créa", "u": "https://docs.google.com/document/d/1RlaXMkYFQ1K3ysBjh3Era3KuHLUj7dtoKC65n2E5t30/edit"}, {"t": "Approfondissement : accroches, formats, analyse de pubs", "u": "https://docs.google.com/document/d/17-mVUaUZ_z7i8GBaBtoCHlfUhj0A2t1pE49LdNsFWwc/edit"}, {"t": "Compléments : chiffres Meta, fatigue, niveaux de conscience", "u": "https://docs.google.com/document/d/1JxvfFd1LwpCxZmRxf8ZIwB-2r1pZFtgAwQ6R0xb_hOY/edit"}, {"t": "Compte rendu du point hebdo (Gemini)", "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"}]}, "S3": {"order": 3, "theme": "Entonnoir et copywriting", "dates": "Du 7 au 11 décembre", "hours": 9.5, "links": [{"t": "Agenda Google de la semaine", "u": "https://calendar.google.com/calendar/r/week/2026/12/7"}, {"t": "Semaine 3 : entonnoir et copywriting", "u": "https://docs.google.com/document/d/1uN_iF1xdQtY3Rm0Ag3R5RPyOVB_jNYV_IyvhQTvtJVE/edit"}, {"t": "Notes de la visio avec Camille et Valentin (09/12)", "u": "https://docs.google.com/document/d/1iCSMotT2K7051S0hJGwZPTwz3zVgoqcN3KjdYLjYLVA/edit"}]}};
 const S={skills:{},weeks:{},works:{}};
 let db=null,mode="wait",editT=null,pending=false;
 const $=id=>document.getElementById(id);
@@ -225,8 +224,16 @@ const ev=id=>S.skills[id]||{};
 
 /* stockage */
 function lsSave(){try{localStorage.setItem("ascalon-parcours",JSON.stringify(S))}catch(e){}}
-function lsLoad(){try{const d=JSON.parse(localStorage.getItem("ascalon-parcours")||"null");if(d){Object.assign(S.skills,d.skills||{});Object.assign(S.weeks,d.weeks||{});Object.assign(S.works,d.works||{});}}catch(e){}
-  for(const[k,v] of Object.entries(WEEKS))if(!S.weeks[k])S.weeks[k]=v;}
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem("ascalon-parcours")||"null");if(d){Object.assign(S.skills,d.skills||{});Object.assign(S.weeks,d.weeks||{});Object.assign(S.works,d.works||{});}}catch(e){}}
+const newer=(a,b)=>((a&&a.updatedAt)||"")>=((b&&b.updatedAt)||"");
+async function fileLoad(){
+  try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();
+    for(const[k,v] of Object.entries(d.weeks||{}))S.weeks[k]=v;
+    for(const c of ["skills","works"])for(const[k,v] of Object.entries(d[c]||{}))if(!S[c][k]||newer(v,S[c][k]))S[c][k]=v;
+    for(const k of d.deleted||[]){delete S.skills[k];delete S.works[k]}
+    lsSave();return d.syncedAt||true}catch(e){return false}}
+async function goLocal(){mode="local";lsLoad();render();status("Tes choix sont enregistrés dans ce navigateur.");
+  const f=await fileLoad();if(f){render();status("Tes choix sont enregistrés dans ce navigateur. Données synchronisées avec ta version Claude"+(typeof f==="string"?" le "+fmtD(f.slice(0,10)):"")+".")}}
 async function save(coll,id,data){
   S[coll][id]=data;render();
   if(mode==="db"){try{await db.doc(coll+"/"+id).set(data)}catch(e){status("Échec de l'enregistrement, réessaie.",true)}}
@@ -301,8 +308,11 @@ function drawAgenda(el){
     const s=e.start||{},ymd=s.dateTime?(()=>{const t=new Date(s.dateTime);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")})():s.date;
     const col=cols.find(x=>x.d===ymd);if(!col)continue;
     const fmt=v=>{const t=new Date(v);return t.getHours()+"h"+(t.getMinutes()?String(t.getMinutes()).padStart(2,"0"):"")};
-    col.ev.push({t:s.dateTime?fmt(s.dateTime)+((e.end||{}).dateTime?"-"+fmt(e.end.dateTime):""):"Journée",k:s.dateTime||"",n:String(e.summary||"(sans titre)").replace(/^Ascalon\s*·\s*/,""),a:/^Ascalon/.test(e.summary||"")});
+    const m=s.dateTime&&(e.end||{}).dateTime?(new Date(e.end.dateTime)-new Date(s.dateTime))/60000:0;
+    col.ev.push({m,t:s.dateTime?fmt(s.dateTime)+((e.end||{}).dateTime?"-"+fmt(e.end.dateTime):""):"Journée",k:s.dateTime||"",n:String(e.summary||"(sans titre)").replace(/^Ascalon\s*·\s*/,""),a:/ascalon/i.test(e.summary||"")||/agence-ascalon\.com/.test(((e.organizer||{}).email)||"")});
   }
+  let mins=0;for(const x of cols)for(const v of x.ev)if(v.a&&v.m)mins+=v.m;
+  const hd=el.parentElement.querySelector("header b");if(hd)hd.textContent="Agenda de la semaine"+(mins?" · "+fmtH(mins/60)+" de créneaux Ascalon":"");
   el.innerHTML=`<div class="agg">${cols.map((x,i)=>`<div class="agd"><h4>${DAYS[i]} ${x.d.slice(8)}/${x.d.slice(5,7)}</h4>${x.ev.sort((a,b)=>a.k.localeCompare(b.k)).map(v=>`<div class="ev${v.a?" a":""}"><b>${esc(v.t)}</b>${esc(v.n)}</div>`).join("")}</div>`).join("")}</div>`;
 }
 function watchWeeks(){
@@ -362,22 +372,22 @@ $("cats").addEventListener("click",e=>{
 });
 $("cats").addEventListener("change",e=>{
   const t=e.target;if(t.dataset.act!=="target")return;const id=t.closest(".sk").dataset.id;
-  save("skills",id,{...ev(id),target:+t.value});
+  save("skills",id,{...ev(id),target:+t.value,updatedAt:new Date().toISOString()});
 });
 $("cats").addEventListener("focusout",e=>{
   const t=e.target;if(t.dataset.act!=="note")return;const id=t.closest(".sk").dataset.id,cur=ev(id);
-  setTimeout(()=>{if((cur.note||"")!==t.value)save("skills",id,{...cur,note:t.value});else if(pending)render();},0);
+  setTimeout(()=>{if((cur.note||"")!==t.value)save("skills",id,{...cur,note:t.value,updatedAt:new Date().toISOString()});else if(pending)render();},0);
 });
 $("cats").addEventListener("submit",e=>{
   e.preventDefault();const f=e.target,inp=f.querySelector("input"),n=inp.value.trim();if(!n)return;
-  save("skills","c-"+Date.now().toString(36),{custom:true,name:n,cat:f.dataset.cat,target:3});
+  save("skills","c-"+Date.now().toString(36),{custom:true,name:n,cat:f.dataset.cat,target:3,updatedAt:new Date().toISOString()});
 });
 
 /* travaux */
 function tFill(id){const w=S.works[id]||{};editT=id||null;$("tName").value=w.name||"";$("tDate").value=w.date||today();$("tType").value=w.type||"Analyse client";$("tClient").value=w.client||"";$("tSt").value=w.status||"En cours";$("tFb").value=w.fb||"";$("tLink").value=w.link||"";$("tTitle").textContent=id?"Modifier le travail":"Ajouter un travail";renderWorks();editT=id||null}
 $("tForm").addEventListener("submit",e=>{e.preventDefault();const id=editT||"w-"+Date.now().toString(36);
   const skills=[...document.querySelectorAll("#tSkills input:checked")].map(i=>i.value);
-  save("works",id,{name:$("tName").value.trim(),date:$("tDate").value,type:$("tType").value,client:$("tClient").value.trim(),status:$("tSt").value,skills,fb:$("tFb").value.trim(),link:$("tLink").value.trim()});
+  save("works",id,{name:$("tName").value.trim(),date:$("tDate").value,type:$("tType").value,client:$("tClient").value.trim(),status:$("tSt").value,skills,fb:$("tFb").value.trim(),link:$("tLink").value.trim(),updatedAt:new Date().toISOString()});
   editT=null;document.querySelectorAll("#tSkills input").forEach(i=>i.checked=false);tFill(null)});
 $("tReset").addEventListener("click",()=>{editT=null;document.querySelectorAll("#tSkills input").forEach(i=>i.checked=false);tFill(null)});
 $("works").addEventListener("click",e=>{const a=e.target.closest("[data-tedit]"),d=e.target.closest("[data-tdel]");
@@ -397,10 +407,10 @@ $("tDate").value=today();
 render();
 
 /* connexion à la base */
-const timer=setTimeout(()=>{if(mode==="wait"){mode="local";lsLoad();render();status("Tes évaluations sont enregistrées dans ce navigateur.")}},10000);
+const timer=setTimeout(()=>{if(mode==="wait")goLocal()},10000);
 (async()=>{
   try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
-  if(!db){clearTimeout(timer);if(mode==="wait"){mode="local";lsLoad();render();status("Tes évaluations sont enregistrées dans ce navigateur.")}return}
+  if(!db){clearTimeout(timer);if(mode==="wait")goLocal();return}
   let got=0;
   for(const coll of ["skills","weeks","works"]){
     db.collection(coll).onSnapshot(snap=>{
