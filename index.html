@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon parcours Ascalon</title>
+<meta name="claude:search" content="Outil d'auto-évaluation pour suivre une montée en compétences en media buying Meta et en stratégie créative. On note chaque compétence sur quatre niveaux, on retrouve chaque semaine de formation avec l'aperçu de son agenda et ses fiches reliées, on liste ses travaux et on génère un bilan à copier pour un point hebdo. Bandeau bleu nuit, panneaux blancs, accent magenta, à la manière d'un tableau de bord de progression ou d'une grille de compétences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#101b3d);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#5a6788,#9aa6c6);--line:light-dark(#dbe1ee,#22305a);--band:#0b1f4b;--acc:#e0115f;--l1:#9aa6c6;--l2:#4f7cff;--l3:#8a5cf6;--l4:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:70px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;border:0;border-radius:10px;padding:0 18px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:28px 0 0}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header .sub{color:#b9c4e4;margin:6px 0 22px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(26px,4vw,38px)/1 "Red Hat Display";color:#fff}
+.kpi span{font-size:14px;color:#b9c4e4}
+.kpi.acc b{color:#ff5c99}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#b9c4e4;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+#status{font-size:13px;color:#b9c4e4;margin:-12px 0 14px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Mon parcours Ascalon</h1>
+    <p class="sub">Auto-évaluation de ma montée en compétences : stratégie créative, media buying Meta, outils de l'agence, compétences techniques annexes.</p>
+    <div class="kpis">
+      <div class="kpi acc"><b id="kAvg">–</b><span>niveau moyen sur 4</span></div>
+      <div class="kpi"><b id="kAuto">–</b><span>compétences autonomes</span></div>
+      <div class="kpi"><b id="kHours">–</b><span>heures cumulées</span></div>
+      <div class="kpi"><b id="kWorks">–</b><span>travaux réalisés</span></div>
+    </div>
+    <p id="status">Chargement de tes données…</p>
+    <nav aria-label="Sections">
+      <a href="#competences">Compétences</a>
+      <a href="#journal">Journal hebdo</a>
+      <a href="#travaux">Travaux</a>
+      <a href="#bilan">Bilan du point</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 60px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.cat>h2{font-size:22px;padding:16px 18px 6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.cat>h2 small{font:500 14px "Red Hat Text";color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:0 18px 10px;overflow:hidden}
+.bar>div{height:100%;background:var(--acc);border-radius:4px}
+.sk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr);gap:10px 18px;padding:14px 18px;border-top:1px solid var(--line)}
+.sk .nm{font-weight:700}
+.sk .meta{font-size:13px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.lv button{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.15;padding:4px}
+.lv button[aria-pressed=true]{color:#fff;border-color:transparent}
+.lv button[data-l="1"][aria-pressed=true]{background:var(--l1)}.lv button[data-l="2"][aria-pressed=true]{background:var(--l2)}.lv button[data-l="3"][aria-pressed=true]{background:var(--l3)}.lv button[data-l="4"][aria-pressed=true]{background:var(--l4)}
+.lv button.tg{box-shadow:inset 0 -3px 0 var(--acc)}
+.row2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.row2 select{width:auto;padding:6px 8px}
+.sk textarea{min-height:44px;font-size:15px;margin-top:8px}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:underline;padding:6px 0}
+@media(max-width:760px){.sk{grid-template-columns:minmax(0,1fr)}}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;padding:14px 18px;border-top:1px dashed var(--line)}
+@media(max-width:600px){.add{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section data-view="competences">
+  <div class="legend">
+    <span><i style="background:var(--l1)"></i>1 Découverte</span>
+    <span><i style="background:var(--l2)"></i>2 Compris</span>
+    <span><i style="background:var(--l3)"></i>3 Appliqué avec aide</span>
+    <span><i style="background:var(--l4)"></i>4 Autonome</span>
+    <span class="muted">Le trait magenta sous un niveau marque ton objectif.</span>
+  </div>
+  <div id="cats"></div>
+</section>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
+.wk .h{font:800 34px/1 "Red Hat Display";color:var(--acc)}
+.wk dl{margin:0;display:grid;gap:8px}.wk dt{font-size:13px;font-weight:700;color:var(--mute)}.wk dd{margin:0;white-space:pre-wrap}
+@media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr)}}
+.hbars{display:grid;gap:8px;margin:4px 0 20px}
+.hb{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.hb div{height:16px;background:var(--line);border-radius:4px;overflow:hidden}.hb div>i{display:block;height:100%;background:var(--band)}
+:root[data-theme=dark] .hb div>i{background:#4f7cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hb div>i{background:#4f7cff}}
+.links{display:grid;gap:8px;margin-top:12px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
+.links a:hover{border-color:var(--acc)}
+.links a span{font-size:13px;color:var(--mute);flex:none}
+.links a b{font-weight:700}
+.ag{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ag header{all:unset;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--bg);font-size:14px}
+.ag header a{color:var(--acc);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.agx{overflow-x:auto}
+.agg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:560px}
+.agd{border-left:1px solid var(--line);padding:8px 6px;min-height:90px}.agd:first-child{border-left:0}
+.agd h4{margin:0 0 6px;font:700 13px "Red Hat Display";color:var(--mute);text-transform:none}
+.ev{font-size:12.5px;line-height:1.3;border-radius:6px;padding:5px 7px;margin-bottom:5px;background:light-dark(#e8edfb,#1b2a58);border-left:3px solid var(--band)}
+.ev.a{border-left-color:var(--acc)}
+.ev b{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.agm{padding:14px;font-size:14px;color:var(--mute)}
+.empty{padding:22px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+</style>
+<section data-view="journal">
+  <h2 style="font-size:24px;margin:0 0 6px">Mes semaines de formation</h2>
+  <p class="muted" style="margin:0 0 18px">Chaque semaine affiche ton agenda Google en direct et renvoie vers ses fiches et les comptes rendus de réunion dans ton Drive.</p>
+  <div class="hbars" id="hbars"></div>
+  <div id="weeks"></div>
+</section>
+
+<style>
+.wkk{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--line);margin:2px 6px 2px 0}
+.tag.st{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:4px 0}
+.chips label{font-weight:500;font-size:14px;display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:6px 12px;margin:0;cursor:pointer}
+.chips input{width:auto}
+</style>
+<section data-view="travaux">
+  <form class="card" id="tForm">
+    <h3 id="tTitle">Ajouter un travail</h3>
+    <div class="grid3" style="margin-top:12px">
+      <div style="grid-column:span 2"><label for="tName">Titre</label><input id="tName" required placeholder="Ex. Analyse de l'entonnoir d'un client"></div>
+      <div><label for="tDate">Date</label><input id="tDate" type="date"></div>
+      <div><label for="tType">Type</label><select id="tType"><option>Analyse client</option><option>Exercice</option><option>Synthèse</option><option>Campagne en brouillon</option><option>Swipe file</option><option>Autre</option></select></div>
+      <div><label for="tClient">Client</label><input id="tClient" placeholder="Nom du client"></div>
+      <div><label for="tSt">Statut</label><select id="tSt"><option>En cours</option><option>Terminé</option><option>Présenté à Martin</option></select></div>
+    </div>
+    <div style="margin-top:12px"><label>Compétences travaillées</label><div class="chips" id="tSkills"></div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label for="tFb">Retour reçu</label><textarea id="tFb"></textarea></div>
+      <div><label for="tLink">Lien vers le document</label><input id="tLink" type="url" placeholder="https://docs.google.com/…"></div>
+    </div>
+    <div class="actions"><button class="btn" type="submit">Enregistrer le travail</button><button class="btn ghost" type="button" id="tReset">Vider</button></div>
+  </form>
+  <div id="works"></div>
+</section>
+
+<style>
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.sum{grid-template-columns:minmax(0,1fr)}}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:4px 10px;align-items:center;margin-bottom:12px;font-size:15px}
+.cb .bar{grid-column:1/-1;margin:0}
+.cb .bar>div.t{background:transparent;border-right:3px solid var(--ink)}
+pre#report{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 "Red Hat Text";margin:0;max-height:520px;overflow:auto}
+</style>
+<section data-view="bilan">
+  <div class="sum">
+    <div class="card">
+      <h3>Niveau par catégorie</h3>
+      <p class="muted" style="margin:0 0 14px">Barre : niveau moyen. Trait : objectif moyen.</p>
+      <div id="catBars"></div>
+      <h3 style="margin-top:18px">À travailler en priorité</h3>
+      <p class="muted" style="margin:0 0 8px">Les plus grands écarts entre ton niveau et ton objectif.</p>
+      <div id="gaps"></div>
+    </div>
+    <div class="card">
+      <h3>Résumé pour le point hebdo</h3>
+      <p class="muted" style="margin:0 0 12px">Construit à partir de ta dernière semaine, de tes évaluations des 7 derniers jours et de tes travaux.</p>
+      <pre id="report"></pre>
+      <div class="actions"><button class="btn" id="copy" type="button">Copier le résumé</button><span id="copied" class="muted" style="align-self:center"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const LV=["Non évalué","Découverte","Compris","Appliqué avec aide","Autonome"];
+const CATS=[
+ {id:"cre",name:"Stratégie créative",skills:[["cre-dist","Distinguer concept, format, angle, persona et signal"],["cre-pers","Personas et 5 niveaux de conscience (Schwartz)"],["cre-ang","Trouver des angles marketing"],["cre-hook","Accroches et formats créatifs"],["cre-copy","Copywriting publicitaire (AIDA, PAS, Avant-Après-Pont)"],["cre-lib","Bibliothèque publicitaire et swipe file"],["cre-ana","Analyser les pubs d'un client et formuler un constat"]]},
+ {id:"mb",name:"Media buying Meta",skills:[["mb-struct","Structure de compte : campagne, ensemble, publicité"],["mb-andro","Andromeda 2.0 et Advantage+"],["mb-funnel","Entonnoir TOFU, MOFU, BOFU"],["mb-kpi","Lire les indicateurs : hook rate, hold rate, CTR, CPA, ROAS"],["mb-am","Naviguer dans Ads Manager"],["mb-ev","Gestionnaire d'événements et pixel"]]},
+ {id:"out",name:"Outils Ascalon",skills:[["out-notion","Notion de l'agence"],["out-pal","Palantir (temps, rentabilité)"],["out-shop","Shopify"],["out-zap","Zapier et Klaviyo"],["out-bp","Meta Blueprint"]]},
+ {id:"tech",name:"Compétences techniques annexes",skills:[["tech-ps","Adobe Photoshop"],["tech-ai","Adobe Illustrator"],["tech-id","Adobe InDesign"],["tech-pr","Adobe Premiere Pro"],["tech-ae","Adobe After Effects (motion design)"],["tech-canva","Canva"],["tech-figma","Figma"],["tech-word","Microsoft Word"],["tech-xls","Microsoft Excel"],["tech-ppt","Microsoft PowerPoint"],["tech-gws","Google Workspace (Docs, Sheets, Slides)"],["tech-ia","IA générative (Claude, Gemini, génération d'images et de vidéos)"]]}
+];
+const WEEKS={"S1": {"order": 1, "theme": "Les bases de Meta Ads", "dates": "Du 23 au 27 novembre", "links": [{"t": "Agenda Google de la semaine", "u": "https://calendar.google.com/calendar/r/week/2026/11/23"}, {"t": "Fiche et point du 27/11", "u": "https://docs.google.com/document/d/1b4o8g7w7c9sVIIz-QXDeaAPiRontVbOV25TquYfCrH8/edit"}, {"t": "Approfondissement : enchères, audiences, formats, exercices", "u": "https://docs.google.com/document/d/1szb-8jttwvtnPJyGzKeNBNG2-l8B1LlGa4RL2JTI8Js/edit"}, {"t": "Visio avec Martin du 18/11 : ouverture aux outils", "u": "https://docs.google.com/document/d/1UX4WGRYC1FrjVL9X3SoL3nFSbijZ7TRRely6OhgyYjo/edit"}, {"t": "Compte rendu du point hebdo (Gemini)", "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"}]}, "S2": {"order": 2, "theme": "Andromeda et la créa", "dates": "Du 30 novembre au 4 décembre", "hours": 13, "links": [{"t": "Agenda Google de la semaine", "u": "https://calendar.google.com/calendar/r/week/2026/11/30"}, {"t": "Semaine 2 : Andromeda et la créa", "u": "https://docs.google.com/document/d/1bfTy0knC8RgJ-Fw8L-FVudyTekWi1673E7vHrYgPX4Q/edit"}, {"t": "Fiche Andromeda et la créa", "u": "https://docs.google.com/document/d/1RlaXMkYFQ1K3ysBjh3Era3KuHLUj7dtoKC65n2E5t30/edit"}, {"t": "Approfondissement : accroches, formats, analyse de pubs", "u": "https://docs.google.com/document/d/17-mVUaUZ_z7i8GBaBtoCHlfUhj0A2t1pE49LdNsFWwc/edit"}, {"t": "Compléments : chiffres Meta, fatigue, niveaux de conscience", "u": "https://docs.google.com/document/d/1JxvfFd1LwpCxZmRxf8ZIwB-2r1pZFtgAwQ6R0xb_hOY/edit"}, {"t": "Compte rendu du point hebdo (Gemini)", "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"}]}, "S3": {"order": 3, "theme": "Entonnoir et copywriting", "dates": "Du 7 au 11 décembre", "hours": 9.5, "links": [{"t": "Agenda Google de la semaine", "u": "https://calendar.google.com/calendar/r/week/2026/12/7"}, {"t": "Semaine 3 : entonnoir et copywriting", "u": "https://docs.google.com/document/d/1uN_iF1xdQtY3Rm0Ag3R5RPyOVB_jNYV_IyvhQTvtJVE/edit"}, {"t": "Notes de la visio avec Camille et Valentin (09/12)", "u": "https://docs.google.com/document/d/1iCSMotT2K7051S0hJGwZPTwz3zVgoqcN3KjdYLjYLVA/edit"}]}};
+const S={skills:{},weeks:{},works:{}};
+let db=null,mode="wait",editT=null,pending=false;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtD=s=>{if(!s)return"";const[y,m,d]=s.slice(0,10).split("-");return d+"/"+m+"/"+y};
+const fmtH=h=>{h=+h||0;const H=Math.floor(h),M=Math.round((h-H)*60);return M?H+"h"+String(M).padStart(2,"0"):H+"h"};
+
+function allSkills(){
+  const list=[];
+  for(const c of CATS){for(const[id,n] of c.skills)list.push({id,name:n,cat:c.id});}
+  for(const[id,v] of Object.entries(S.skills))if(v.custom&&v.name&&CATS.some(c=>c.id===(v.cat||"cre")))list.push({id,name:v.name,cat:v.cat||"cre",custom:true});
+  return list;
+}
+const ev=id=>S.skills[id]||{};
+
+/* stockage */
+function lsSave(){try{localStorage.setItem("ascalon-parcours",JSON.stringify(S))}catch(e){}}
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem("ascalon-parcours")||"null");if(d){Object.assign(S.skills,d.skills||{});Object.assign(S.weeks,d.weeks||{});Object.assign(S.works,d.works||{});}}catch(e){}
+  for(const[k,v] of Object.entries(WEEKS))if(!S.weeks[k])S.weeks[k]=v;}
+async function save(coll,id,data){
+  S[coll][id]=data;render();
+  if(mode==="db"){try{await db.doc(coll+"/"+id).set(data)}catch(e){status("Échec de l'enregistrement, réessaie.",true)}}
+  else lsSave();
+}
+async function del(coll,id){
+  delete S[coll][id];render();
+  if(mode==="db"){try{await db.doc(coll+"/"+id).delete()}catch(e){status("Échec de la suppression.",true)}}
+  else lsSave();
+}
+function status(t){$("status").textContent=t}
+
+/* rendu */
+function render(){
+  const a=document.activeElement;
+  if(a&&a.matches&&a.matches("#cats textarea")){pending=true;return}
+  pending=false;
+  renderKpis();renderSkills();renderWeeks();renderWorks();renderBilan();
+}
+function renderKpis(){
+  const sk=allSkills(),ev2=sk.map(s=>ev(s.id).level||0).filter(l=>l>0);
+  $("kAvg").textContent=ev2.length?(ev2.reduce((a,b)=>a+b,0)/ev2.length).toFixed(1).replace(".",","):"–";
+  $("kAuto").textContent=sk.filter(s=>ev(s.id).level===4).length+" / "+sk.length;
+  $("kHours").textContent=fmtH(Object.values(S.weeks).reduce((a,w)=>a+(+w.hours||0),0));
+  $("kWorks").textContent=Object.keys(S.works).length;
+}
+function catAvg(cid,key){
+  const v=allSkills().filter(s=>s.cat===cid).map(s=>ev(s.id)[key]||0).filter(x=>x>0);
+  return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
+}
+function renderSkills(){
+  const sk=allSkills();
+  $("cats").innerHTML=CATS.map(c=>{
+    const list=sk.filter(s=>s.cat===c.id),avg=catAvg(c.id,"level");
+    return `<div class="cat"><h2>${esc(c.name)}<small>${avg?avg.toFixed(1).replace(".",",")+" / 4":"pas encore évalué"}</small></h2>
+    <div class="bar"><div style="width:${avg/4*100}%"></div></div>
+    ${list.map(s=>{const e=ev(s.id),t=e.target||3;return `<div class="sk" data-id="${esc(s.id)}">
+      <div><div class="nm">${esc(s.name)}</div>
+        <div class="meta">${e.updatedAt?"Évalué le "+fmtD(e.updatedAt):"Pas encore évalué"}${e.hist&&e.hist.length>1?" · avant : "+esc(LV[e.hist[e.hist.length-2].l]):""}</div>
+        <div class="row2"><span>Objectif fin janvier</span><select data-act="target" aria-label="Objectif pour ${esc(s.name)}">${[1,2,3,4].map(n=>`<option value="${n}" ${n===t?"selected":""}>${n} ${LV[n]}</option>`).join("")}</select></div>
+        ${s.custom?`<button class="del" data-act="rmskill">Supprimer cette compétence</button>`:""}
+      </div>
+      <div><div class="lv" role="group" aria-label="Niveau">${[1,2,3,4].map(n=>`<button type="button" data-l="${n}" data-act="lvl" aria-pressed="${e.level===n}" class="${n===t?"tg":""}">${n}<br>${LV[n]}</button>`).join("")}</div>
+        <textarea data-act="note" placeholder="Preuve ou commentaire : ce que je sais faire, ce qui me manque…" aria-label="Commentaire">${esc(e.note||"")}</textarea></div>
+    </div>`}).join("")}
+    <form class="add" data-cat="${c.id}"><input placeholder="Ajouter une compétence à cette catégorie" aria-label="Nouvelle compétence en ${esc(c.name)}" required><span></span><button class="btn ghost" type="submit">Ajouter</button></form>
+    </div>`}).join("");
+}
+function sortedWeeks(){return Object.entries(S.weeks).sort((a,b)=>(a[1].order||0)-(b[1].order||0)||a[0].localeCompare(b[0],"fr",{numeric:true}))}
+const isCal=u=>/^https:\/\/calendar\.google\.com\//.test(u||"");
+function weekStart(w){const l=(w.links||[]).find(l=>isCal(l.u));const m=l&&l.u.match(/week\/(\d{4})\/(\d{1,2})\/(\d{1,2})/);return m?m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0"):null}
+function renderWeeks(){
+  const ws=sortedWeeks(),max=Math.max(1,...ws.map(([,w])=>+w.hours||0));
+  $("hbars").innerHTML=ws.filter(([,w])=>w.hours).map(([id,w])=>`<div class="hb"><span>${esc(id)}</span><div><i style="width:${(+w.hours||0)/max*100}%"></i></div><b>${fmtH(w.hours)}</b></div>`).join("");
+  $("weeks").innerHTML=ws.length?ws.slice().reverse().map(([id,w])=>{const st=weekStart(w),cl=(w.links||[]).find(l=>isCal(l.u));return `<div class="card wk"><div><div class="h">${esc(id)}</div><div class="muted">${w.hours?fmtH(w.hours):"heures non notées"}</div></div>
+    <div><h3>${esc(w.theme||"Semaine "+id)}</h3>${w.dates?`<div class="muted">${esc(w.dates)}</div>`:""}
+    ${st?`<div class="ag"><header><b>Agenda de la semaine</b><a href="${esc(cl.u)}" target="_blank" rel="noopener">Ouvrir dans Google Agenda ↗</a></header><div class="agx" data-start="${st}"></div></div>`:""}
+    <div class="links">${(w.links||[]).filter(l=>/^https:\/\//.test(l.u||"")&&!isCal(l.u)).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>Ouvrir ↗</span></a>`).join("")||`<p class="muted">Aucune fiche reliée.</p>`}</div></div></div>`}).join(""):`<div class="empty">Aucune semaine pour l'instant.</div>`;
+  document.querySelectorAll(".agx[data-start]").forEach(drawAgenda);
+  watchWeeks();
+}
+/* agenda Google en direct */
+const CAL={},watched=new Set();let mcp,mcpState="wait";
+const DAYS=["Lun.","Mar.","Mer.","Jeu.","Ven."];
+function addDays(ymd,n){const[y,m,d]=ymd.split("-").map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
+function drawAgenda(el){
+  const st=el.dataset.start,c=CAL[st];
+  if(!c){el.innerHTML=`<div class="agm">${mcpState==="off"?"Aperçu disponible dans la version Claude. Utilise le lien Google Agenda.":"Chargement de l'agenda…"}</div>`;return}
+  if(c.err){el.innerHTML=`<div class="agm">${esc(c.err)}</div>`;return}
+  const cols=[0,1,2,3,4].map(i=>({d:addDays(st,i),ev:[]}));
+  for(const e of c.events||[]){
+    const s=e.start||{},ymd=s.dateTime?(()=>{const t=new Date(s.dateTime);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")})():s.date;
+    const col=cols.find(x=>x.d===ymd);if(!col)continue;
+    const fmt=v=>{const t=new Date(v);return t.getHours()+"h"+(t.getMinutes()?String(t.getMinutes()).padStart(2,"0"):"")};
+    col.ev.push({t:s.dateTime?fmt(s.dateTime)+((e.end||{}).dateTime?"-"+fmt(e.end.dateTime):""):"Journée",k:s.dateTime||"",n:String(e.summary||"(sans titre)").replace(/^Ascalon\s*·\s*/,""),a:/^Ascalon/.test(e.summary||"")});
+  }
+  el.innerHTML=`<div class="agg">${cols.map((x,i)=>`<div class="agd"><h4>${DAYS[i]} ${x.d.slice(8)}/${x.d.slice(5,7)}</h4>${x.ev.sort((a,b)=>a.k.localeCompare(b.k)).map(v=>`<div class="ev${v.a?" a":""}"><b>${esc(v.t)}</b>${esc(v.n)}</div>`).join("")}</div>`).join("")}</div>`;
+}
+function watchWeeks(){
+  if(!mcp)return;
+  document.querySelectorAll(".agx[data-start]").forEach(el=>{
+    const st=el.dataset.start;if(watched.has(st))return;watched.add(st);
+    try{mcp.watchTool("Google Calendar","list_events",{startTime:st+"T00:00:00",endTime:addDays(st,5)+"T00:00:00",orderBy:"startTime",pageSize:100},ev=>{
+      if(ev.type==="data"){const p=ev.result&&ev.result.payload;CAL[st]={events:(p&&p.events)||[]}}
+      else if(ev.type==="error"){CAL[st]={err:"Agenda inaccessible pour le moment : vérifie que Google Agenda est connecté à Claude."}}
+      else return;
+      document.querySelectorAll(`.agx[data-start="${st}"]`).forEach(drawAgenda);
+    })}catch(e){CAL[st]={err:"Agenda inaccessible pour le moment."}}
+  });
+}
+(async()=>{try{mcp=window.claude&&window.claude.use?await window.claude.use("mcp"):null}catch(e){mcp=null}
+  mcpState=mcp?"on":"off";if(mcp)watchWeeks();document.querySelectorAll(".agx[data-start]").forEach(drawAgenda)})();
+function renderWorks(){
+  const sk=allSkills(),name=id=>(sk.find(s=>s.id===id)||{}).name;
+  const cur=editT?(S.works[editT]||{}).skills||[]:[...document.querySelectorAll("#tSkills input:checked")].map(i=>i.value);
+  $("tSkills").innerHTML=sk.map(s=>`<label><input type="checkbox" value="${esc(s.id)}" ${cur.includes(s.id)?"checked":""}>${esc(s.name)}</label>`).join("");
+  const ws=Object.entries(S.works).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
+  $("works").innerHTML=ws.length?ws.map(([id,w])=>`<div class="card"><div class="wkk"><h3>${esc(w.name)}</h3><span class="muted">${fmtD(w.date)}</span></div>
+    <div style="margin:8px 0"><span class="tag st">${esc(w.status)}</span><span class="tag">${esc(w.type)}</span>${w.client?`<span class="tag">${esc(w.client)}</span>`:""}</div>
+    ${(w.skills||[]).length?`<div class="muted" style="font-size:14px">Compétences : ${w.skills.map(x=>esc(name(x)||"")).filter(Boolean).join(" · ")}</div>`:""}
+    ${w.fb?`<p style="white-space:pre-wrap;margin:8px 0 0"><b>Retour :</b> ${esc(w.fb)}</p>`:""}
+    <div class="actions">${/^https:\/\//.test(w.link||"")?`<a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(w.link)}" target="_blank" rel="noopener">Ouvrir le document</a>`:""}<button class="btn ghost" data-tedit="${esc(id)}">Modifier</button><button class="del" data-tdel="${esc(id)}">Supprimer</button></div></div>`).join(""):`<div class="empty">Aucun travail enregistré. Ton analyse guidée de la semaine peut être le premier.</div>`;
+}
+function renderBilan(){
+  $("catBars").innerHTML=CATS.map(c=>{const a=catAvg(c.id,"level"),t=allSkills().filter(s=>s.cat===c.id).map(s=>ev(s.id).target||3);const tg=t.reduce((x,y)=>x+y,0)/t.length;
+    return `<div class="cb"><span>${esc(c.name)}</span><b>${a?a.toFixed(1).replace(".",","):"–"}</b><div class="bar" style="position:relative"><div style="width:${a/4*100}%"></div><div class="t" style="position:absolute;top:0;left:0;height:100%;width:${tg/4*100}%"></div></div></div>`}).join("");
+  const gaps=allSkills().map(s=>({...s,g:(ev(s.id).target||3)-(ev(s.id).level||0)})).filter(s=>s.g>0).sort((a,b)=>b.g-a.g).slice(0,5);
+  $("gaps").innerHTML=gaps.length?gaps.map(s=>`<div class="cb"><span>${esc(s.name)}</span><b>${s.g>0?"−"+s.g:""}</b></div>`).join(""):`<p class="muted">Tous tes objectifs sont atteints.</p>`;
+  $("report").textContent=report();
+}
+function report(){
+  const ws=sortedWeeks(),last=ws[ws.length-1],sk=allSkills();
+  const since=Date.now()-7*864e5,L=[];
+  L.push("POINT HEBDO, "+fmtD(today()));
+  if(last){const[id,w]=last;L.push("","Semaine "+id+(w.theme?" : "+w.theme:"")+(w.hours?" · "+fmtH(w.hours)+" de travail":""));}
+  const moved=sk.filter(s=>{const e=ev(s.id);return e.updatedAt&&new Date(e.updatedAt).getTime()>=since});
+  if(moved.length){L.push("","Auto-évaluation mise à jour cette semaine :");for(const s of moved){const e=ev(s.id),h=e.hist||[],p=h.length>1?h[h.length-2].l:0;L.push("- "+s.name+" : "+(p&&p!==e.level?LV[p]+" → ":"")+LV[e.level||0]);}}
+  L.push("","Niveau moyen par catégorie :");for(const c of CATS){const a=catAvg(c.id,"level");L.push("- "+c.name+" : "+(a?a.toFixed(1).replace(".",",")+" / 4":"pas encore évalué"));}
+  const rw=Object.values(S.works).filter(w=>w.date&&new Date(w.date).getTime()>=since-864e5);
+  if(rw.length){L.push("","Travaux récents :");for(const w of rw)L.push("- "+w.name+(w.client?" ("+w.client+")":"")+" · "+w.status);}
+  const gaps=sk.map(s=>({...s,g:(ev(s.id).target||3)-(ev(s.id).level||0)})).filter(s=>s.g>0).sort((a,b)=>b.g-a.g).slice(0,3);
+  if(gaps.length){L.push("","Priorités pour la suite :");for(const s of gaps)L.push("- "+s.name);}
+  return L.join("\n");
+}
+
+/* interactions compétences */
+$("cats").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const row=b.closest(".sk"),id=row&&row.dataset.id;
+  if(b.dataset.act==="lvl"){const l=+b.dataset.l,cur=ev(id),hist=(cur.hist||[]).slice(-9);
+    if(cur.level===l)return;hist.push({l,d:new Date().toISOString()});
+    save("skills",id,{...cur,level:l,hist,updatedAt:new Date().toISOString()});}
+  if(b.dataset.act==="rmskill"){del("skills",id)}
+});
+$("cats").addEventListener("change",e=>{
+  const t=e.target;if(t.dataset.act!=="target")return;const id=t.closest(".sk").dataset.id;
+  save("skills",id,{...ev(id),target:+t.value});
+});
+$("cats").addEventListener("focusout",e=>{
+  const t=e.target;if(t.dataset.act!=="note")return;const id=t.closest(".sk").dataset.id,cur=ev(id);
+  setTimeout(()=>{if((cur.note||"")!==t.value)save("skills",id,{...cur,note:t.value});else if(pending)render();},0);
+});
+$("cats").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,inp=f.querySelector("input"),n=inp.value.trim();if(!n)return;
+  save("skills","c-"+Date.now().toString(36),{custom:true,name:n,cat:f.dataset.cat,target:3});
+});
+
+/* travaux */
+function tFill(id){const w=S.works[id]||{};editT=id||null;$("tName").value=w.name||"";$("tDate").value=w.date||today();$("tType").value=w.type||"Analyse client";$("tClient").value=w.client||"";$("tSt").value=w.status||"En cours";$("tFb").value=w.fb||"";$("tLink").value=w.link||"";$("tTitle").textContent=id?"Modifier le travail":"Ajouter un travail";renderWorks();editT=id||null}
+$("tForm").addEventListener("submit",e=>{e.preventDefault();const id=editT||"w-"+Date.now().toString(36);
+  const skills=[...document.querySelectorAll("#tSkills input:checked")].map(i=>i.value);
+  save("works",id,{name:$("tName").value.trim(),date:$("tDate").value,type:$("tType").value,client:$("tClient").value.trim(),status:$("tSt").value,skills,fb:$("tFb").value.trim(),link:$("tLink").value.trim()});
+  editT=null;document.querySelectorAll("#tSkills input").forEach(i=>i.checked=false);tFill(null)});
+$("tReset").addEventListener("click",()=>{editT=null;document.querySelectorAll("#tSkills input").forEach(i=>i.checked=false);tFill(null)});
+$("works").addEventListener("click",e=>{const a=e.target.closest("[data-tedit]"),d=e.target.closest("[data-tdel]");
+  if(a){tFill(a.dataset.tedit);$("tForm").scrollIntoView({block:"start"})}
+  if(d){if(d.dataset.sure){del("works",d.dataset.tdel)}else{d.dataset.sure=1;d.textContent="Confirmer la suppression"}}});
+
+/* bilan */
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(report());$("copied").textContent="Copié."}catch(e){$("copied").textContent="Copie refusée : sélectionne le texte à la main."}});
+
+/* onglets */
+const views=["competences","journal","travaux","bilan"];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"competences";
+  document.querySelectorAll("section[data-view]").forEach(s=>s.classList.toggle("on",s.dataset.view===v));
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"))}
+addEventListener("hashchange",route);route();
+$("tDate").value=today();
+render();
+
+/* connexion à la base */
+const timer=setTimeout(()=>{if(mode==="wait"){mode="local";lsLoad();render();status("Tes évaluations sont enregistrées dans ce navigateur.")}},10000);
+(async()=>{
+  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db){clearTimeout(timer);if(mode==="wait"){mode="local";lsLoad();render();status("Tes évaluations sont enregistrées dans ce navigateur.")}return}
+  let got=0;
+  for(const coll of ["skills","weeks","works"]){
+    db.collection(coll).onSnapshot(snap=>{
+      if(mode!=="db"){clearTimeout(timer);mode="db";}
+      const next={};for(const d of snap.docs){next[d.id]=d.data()}
+      S[coll]=next;got++;status("Enregistrement automatique activé, sur tous tes appareils.");render();
+    },()=>status("Impossible de lire tes données pour le moment."));
+  }
+})();
+}
+</script>
+</body>
+</html>
