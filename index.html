@@ -221,6 +221,8 @@ function allSkills(){
   return list;
 }
 const ev=id=>S.skills[id]||{};
+const AUTOH={};
+function hoursOf(w){if(w.hoursFixed!=null)return +w.hoursFixed;const st=typeof weekStart==="function"?weekStart(w):null;if(st&&!w.noAuto&&AUTOH[st]!=null)return AUTOH[st];return +w.hours||0}
 
 /* stockage */
 function lsSave(){try{localStorage.setItem("ascalon-parcours",JSON.stringify(S))}catch(e){}}
@@ -257,7 +259,7 @@ function renderKpis(){
   const sk=allSkills(),ev2=sk.map(s=>ev(s.id).level||0).filter(l=>l>0);
   $("kAvg").textContent=ev2.length?(ev2.reduce((a,b)=>a+b,0)/ev2.length).toFixed(1).replace(".",","):"–";
   $("kAuto").textContent=sk.filter(s=>ev(s.id).level===4).length+" / "+sk.length;
-  $("kHours").textContent=fmtH(Object.values(S.weeks).reduce((a,w)=>a+(+w.hours||0),0));
+  $("kHours").textContent=fmtH(Object.values(S.weeks).reduce((a,w)=>a+hoursOf(w),0));
   $("kWorks").textContent=Object.keys(S.works).length;
 }
 function catAvg(cid,key){
@@ -286,9 +288,9 @@ function sortedWeeks(){return Object.entries(S.weeks).sort((a,b)=>(a[1].order||0
 const isCal=u=>/^https:\/\/calendar\.google\.com\//.test(u||"");
 function weekStart(w){const l=(w.links||[]).find(l=>isCal(l.u));const m=l&&l.u.match(/week\/(\d{4})\/(\d{1,2})\/(\d{1,2})/);return m?m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0"):null}
 function renderWeeks(){
-  const ws=sortedWeeks(),max=Math.max(1,...ws.map(([,w])=>+w.hours||0));
-  $("hbars").innerHTML=ws.filter(([,w])=>w.hours).map(([id,w])=>`<div class="hb"><span>${esc(id)}</span><div><i style="width:${(+w.hours||0)/max*100}%"></i></div><b>${fmtH(w.hours)}</b></div>`).join("");
-  $("weeks").innerHTML=ws.length?ws.slice().reverse().map(([id,w])=>{const st=weekStart(w),cl=(w.links||[]).find(l=>isCal(l.u));return `<div class="card wk"><div><div class="h">${esc(id)}</div><div class="muted">${w.hours?fmtH(w.hours):"heures non notées"}</div></div>
+  const ws=sortedWeeks(),max=Math.max(1,...ws.map(([,w])=>hoursOf(w)));
+  $("hbars").innerHTML=ws.filter(([,w])=>hoursOf(w)).map(([id,w])=>`<div class="hb"><span>${esc(id)}</span><div><i style="width:${hoursOf(w)/max*100}%"></i></div><b>${fmtH(hoursOf(w))}</b></div>`).join("");
+  $("weeks").innerHTML=ws.length?ws.slice().reverse().map(([id,w])=>{const st=weekStart(w),cl=(w.links||[]).find(l=>isCal(l.u));return `<div class="card wk"><div><div class="h">${esc(id)}</div><div class="muted">${hoursOf(w)?fmtH(hoursOf(w)):"heures non notées"}</div></div>
     <div><h3>${esc(w.theme||"Semaine "+id)}</h3>${w.dates?`<div class="muted">${esc(w.dates)}</div>`:""}
     ${st?`<div class="ag"><header><b>Agenda de la semaine</b><a href="${esc(cl.u)}" target="_blank" rel="noopener">Ouvrir dans Google Agenda ↗</a></header><div class="agx" data-start="${st}"></div></div>`:""}
     <div class="links">${(w.links||[]).filter(l=>/^https:\/\//.test(l.u||"")&&!isCal(l.u)).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>Ouvrir ↗</span></a>`).join("")||`<p class="muted">Aucune fiche reliée.</p>`}</div></div></div>`}).join(""):`<div class="empty">Aucune semaine pour l'instant.</div>`;
@@ -320,7 +322,9 @@ function watchWeeks(){
   document.querySelectorAll(".agx[data-start]").forEach(el=>{
     const st=el.dataset.start;if(watched.has(st))return;watched.add(st);
     try{mcp.watchTool("Google Calendar","list_events",{startTime:st+"T00:00:00",endTime:addDays(st,5)+"T00:00:00",orderBy:"startTime",pageSize:100},ev=>{
-      if(ev.type==="data"){const p=ev.result&&ev.result.payload;CAL[st]={events:(p&&p.events)||[]}}
+      if(ev.type==="data"){const p=ev.result&&ev.result.payload,evs=(p&&p.events)||[];CAL[st]={events:evs};
+        let m=0;for(const e of evs){const a=/ascalon/i.test(e.summary||"")||/agence-ascalon\.com/.test(((e.organizer||{}).email)||"");const s0=(e.start||{}).dateTime,s1=(e.end||{}).dateTime;if(a&&s0&&s1)m+=(new Date(s1)-new Date(s0))/60000}
+        const prev=AUTOH[st];AUTOH[st]=Math.round(m/15)/4;if(prev!==AUTOH[st]){render();return}}
       else if(ev.type==="error"){CAL[st]={err:"Agenda inaccessible pour le moment : vérifie que Google Agenda est connecté à Claude."}}
       else return;
       document.querySelectorAll(`.agx[data-start="${st}"]`).forEach(drawAgenda);
@@ -351,7 +355,7 @@ function report(){
   const ws=sortedWeeks(),last=ws[ws.length-1],sk=allSkills();
   const since=Date.now()-7*864e5,L=[];
   L.push("POINT HEBDO, "+fmtD(today()));
-  if(last){const[id,w]=last;L.push("","Semaine "+id+(w.theme?" : "+w.theme:"")+(w.hours?" · "+fmtH(w.hours)+" de travail":""));}
+  if(last){const[id,w]=last;L.push("","Semaine "+id+(w.theme?" : "+w.theme:"")+(hoursOf(w)?" · "+fmtH(hoursOf(w))+" de travail":""));}
   const moved=sk.filter(s=>{const e=ev(s.id);return e.updatedAt&&new Date(e.updatedAt).getTime()>=since});
   if(moved.length){L.push("","Auto-évaluation mise à jour cette semaine :");for(const s of moved){const e=ev(s.id),h=e.hist||[],p=h.length>1?h[h.length-2].l:0;L.push("- "+s.name+" : "+(p&&p!==e.level?LV[p]+" → ":"")+LV[e.level||0]);}}
   L.push("","Niveau moyen par catégorie :");for(const c of CATS){const a=catAvg(c.id,"level");L.push("- "+c.name+" : "+(a?a.toFixed(1).replace(".",",")+" / 4":"pas encore évalué"));}

@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-11T15:20:00Z",
+ "syncedAt": "2026-12-11T15:45:00Z",
  "weeks": {
   "S1": {
    "order": 1,
@@ -26,7 +26,8 @@
      "t": "Compte rendu du point hebdo (Gemini)",
      "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"
     }
-   ]
+   ],
+   "noAuto": true
   },
   "S2": {
    "order": 2,
@@ -58,13 +59,14 @@
      "t": "Compte rendu du point hebdo (Gemini)",
      "u": "https://docs.google.com/document/d/1fyMVvMfBZgp2FRbnzDWNxhM_7uwd0lbcqGL8QEny6J0/edit"
     }
-   ]
+   ],
+   "hoursFixed": 13
   },
   "S3": {
    "order": 3,
    "theme": "Entonnoir et copywriting",
    "dates": "Du 7 au 11 décembre",
-   "hours": 9.5,
+   "hours": 12.25,
    "links": [
     {
      "t": "Agenda Google de la semaine",
